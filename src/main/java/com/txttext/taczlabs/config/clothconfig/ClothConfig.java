@@ -12,20 +12,20 @@ import net.minecraftforge.fml.ModLoadingContext;
 @SuppressWarnings("removal")
 @OnlyIn(Dist.CLIENT)
 public class ClothConfig {
-    public static Screen createConfigScreen(Screen parent){
+    public static Screen createConfigScreen(Screen parent) {
         ConfigBuilder builder = ConfigBuilder.create()
                 .setParentScreen(parent)
                 .setTitle(Component.translatable("config.taczlabs.title"));
-                //.setSavingRunnable(() -> {});
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
 
         HudClothConfig.init(builder, entryBuilder);
-        //FunctionClothConfig.init(builder, entryBuilder);
+        IndicatorClothConfig.init(builder, entryBuilder);
+        CompatClothConfig.init(builder, entryBuilder);
 
         return builder.build();
     }
 
-    public static void register(){
+    public static void register() {
         ModLoadingContext.get().registerExtensionPoint(
                 ConfigScreenHandler.ConfigScreenFactory.class,
                 () -> new ConfigScreenHandler.ConfigScreenFactory((client, parent) -> createConfigScreen(parent))

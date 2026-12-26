@@ -1,34 +1,44 @@
 package com.txttext.taczlabs.util;
 
-/// 一个时间间隔的记录器
+/**
+ * Clamped frame delta-time tracker for frame-rate-independent HUD animations.
+ */
 public class DeltaTime {
-    private float DeltaDec;
-    private long lastTime;//上一次更新时记录的时间
+    private static final float MAX_DELTA_SEC = 0.05f;
 
-    /// 初始化时记录第一次时间
-    public DeltaTime(){
-        lastTime = System.nanoTime();
+    private float deltaSec;
+    private long lastTimeNanos;
+
+    public DeltaTime() {
+        this.lastTimeNanos = System.nanoTime();
     }
 
-    /// 计算真实时间间隔（秒）
-    public void updateTime(){
-
+    public void updateTime() {
         long now = System.nanoTime();
-        DeltaDec = (now - lastTime) / 1_000_000_000f;
-        lastTime = now;
+        float raw = (now - lastTimeNanos) / 1_000_000_000f;
+        this.lastTimeNanos = now;
+        if (raw < 0f || !Float.isFinite(raw)) {
+            this.deltaSec = 0f;
+        } else {
+            this.deltaSec = Math.min(raw, MAX_DELTA_SEC);
+        }
     }
 
-    /// 更新时间 + 返回 DeltaDec
-    public float updateTimeAndGetDeltaSec(){
+    public float updateTimeAndGetDeltaSec() {
         this.updateTime();
-        return DeltaDec;
+        return this.deltaSec;
+    }
+
+    public void reset() {
+        this.lastTimeNanos = System.nanoTime();
+        this.deltaSec = 0f;
     }
 
     public float getDeltaDec() {
-        return DeltaDec;
+        return deltaSec;
     }
 
     public long getLastTime() {
-        return lastTime;
+        return lastTimeNanos;
     }
 }

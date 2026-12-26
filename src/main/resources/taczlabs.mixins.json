@@ -2,12 +2,17 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.txttext.taczlabs.mixin",
+  "plugin": "com.txttext.taczlabs.mixin.TaCZLabsMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "taczlabs.refmap.json",
   "mixins": [
   ],
   "client": [
-    "crosshair.RenderCrosshairEventMixin"
+    "crosshair.RenderCrosshairEventMixin",
+    "crosshair.KillAmountOverlayMixin",
+    "crosshair.GunItemRendererWrapperMixin",
+    "crosshair.FirstPersonRenderGunEventAccessor",
+    "compat.gd656.Gd656HudElementManagerMixin"
   ],
   "server": [
   ],
